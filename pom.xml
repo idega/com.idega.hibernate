@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>com.idega.block.platform</groupId>
 		<artifactId>com.idega.block.platform</artifactId>
-		<version>5.0.0-SNAPSHOT</version>
+		<version>27</version>
 	</parent>
 	<packaging>jar</packaging>
 	<artifactId>com.idega.hibernate</artifactId>
@@ -30,10 +30,22 @@
 		<dependency>
 			<groupId>org.hibernate</groupId>
 			<artifactId>hibernate-core</artifactId>
+			<exclusions>
+				<exclusion>
+					<groupId>dom4j</groupId>
+					<artifactId>dom4j</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 		<dependency>
 			<groupId>org.hibernate</groupId>
 			<artifactId>hibernate-entitymanager</artifactId>
+			<exclusions>
+				<exclusion>
+					<groupId>dom4j</groupId>
+					<artifactId>dom4j</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 		<dependency>
 			<groupId>org.hibernate</groupId>
@@ -46,25 +58,9 @@
 			</exclusions>
 		</dependency>
 		<dependency>
-			<groupId>org.hibernate</groupId>
-			<artifactId>hibernate-search-engine</artifactId>
-			<version>${org.hibernate-hibernate-search-version}</version>
-			<exclusions>
-				<exclusion>
-					<groupId>org.codehaus.jackson</groupId>
-					<artifactId>jackson-core-asl</artifactId>
-				</exclusion>
-			</exclusions>
-		</dependency>
-		<dependency>
-	    	<groupId>org.hibernate</groupId>
-	        <artifactId>hibernate-search</artifactId>
-	        <version>${org.hibernate-hibernate-search-version}</version>
-	        <type>jar</type>
-		</dependency>
-		<dependency>
-			<groupId>dom4j</groupId>
-			<artifactId>dom4j</artifactId>
+			<groupId>org.jdom</groupId>
+			<artifactId>jdom2</artifactId>
+			<version>${org.jdom-jdom2-version}</version>
 		</dependency>
 		<dependency>
 			<groupId>antlr</groupId>
@@ -82,13 +78,35 @@
 		</dependency>
 		<dependency>
 			<groupId>org.slf4j</groupId>
-			<artifactId>slf4j-log4j12</artifactId>
+			<artifactId>slf4j-reload4j</artifactId>
 			<version>${org.slf4j-slf4j-api-version}</version>
+			<exclusions>
+				<exclusion>
+					<groupId>ch.qos.reload4j</groupId>
+					<artifactId>reload4j</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<dependency>
+		    <groupId>ch.qos.reload4j</groupId>
+		    <artifactId>reload4j</artifactId>
+		    <version>1.2.27</version>
 		</dependency>
 		<dependency>
 		    <groupId>org.hibernate</groupId>
 		    <artifactId>hibernate-c3p0</artifactId>
 		    <version>4.3.11.Final</version>
+		    <exclusions>
+		    	<exclusion>
+		    		<groupId>com.mchange</groupId>
+		    		<artifactId>c3p0</artifactId>
+		    	</exclusion>
+		    </exclusions>
+		</dependency>
+		<dependency>
+		    <groupId>com.mchange</groupId>
+		    <artifactId>c3p0</artifactId>
+		    <version>0.15.1</version>
 		</dependency>
 	</dependencies>
 	<repositories>
